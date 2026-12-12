@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Vault — a maze of five depths</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <header id="masthead">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>EMBER VAULT</h1>
+        <p>Five drowned depths. One lit door. Bring the sun shards home.</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-label="Run status">
+      <div class="stat"><span class="stat-label">TIME</span><strong id="stat-time">0:00.0</strong></div>
+      <div class="stat"><span class="stat-label">STEPS</span><strong id="stat-steps">0</strong></div>
+      <div class="stat"><span class="stat-label">PAR</span><strong id="stat-par">–</strong></div>
+      <div class="stat"><span class="stat-label">DEPTH</span><strong id="stat-depth">1 / 5</strong></div>
+      <div class="stat"><span class="stat-label">SUN SHARDS</span><strong id="stat-shards">◆◇◇</strong></div>
+      <div class="stat"><span class="stat-label">THREAD</span><strong id="stat-thread">🧵🧵🧵</strong></div>
+      <div class="stat"><span class="stat-label">SCORE</span><strong id="stat-score">0</strong></div>
+    </div>
+  </header>
+
+  <section id="stage-row">
+    <div id="stage-wrap">
+      <canvas id="stage" width="920" height="640" aria-label="The maze"></canvas>
+      <div id="toast" hidden></div>
+      <div id="overlay" hidden>
+        <div id="overlay-card">
+          <p id="overlay-kicker">THE VAULT STIRS</p>
+          <h2 id="overlay-title">Depth cleared</h2>
+          <p id="overlay-body"></p>
+          <div id="overlay-stats"></div>
+          <button id="overlay-button" type="button">Descend</button>
+        </div>
+      </div>
+    </div>
+
+    <aside id="sidebar">
+      <div class="panel" id="map-panel">
+        <div class="panel-head">
+          <h2>Chart of the depth</h2>
+          <span id="map-percent">0% charted</span>
+        </div>
+        <canvas id="minimap" width="300" height="300" aria-label="Map that fills in as you explore"></canvas>
+        <ul id="legend">
+          <li><i class="swatch swatch-you"></i>You, lantern lit</li>
+          <li><i class="swatch swatch-exit"></i>Sun door (the way out)</li>
+          <li><i class="swatch swatch-shard"></i>Sun shard — charted when seen</li>
+          <li><i class="swatch swatch-fog"></i>Uncharted stone</li>
+        </ul>
+      </div>
+
+      <div class="panel" id="quest-panel">
+        <h2>The errand</h2>
+        <ol id="quest-list">
+          <li id="quest-shards">Gather <b>3 sun shards</b> to wake the door</li>
+          <li id="quest-door">Reach the <b>glowing sun door</b></li>
+          <li id="quest-par">Beat par steps for a gilded score</li>
+        </ol>
+        <div id="compass-row">
+          <canvas id="compass" width="64" height="64" aria-label="Compass pointing to the sun door"></canvas>
+          <p>The needle always knows<br>where the door sleeps.</p>
+        </div>
+      </div>
+
+      <div class="panel" id="controls-panel">
+        <h2>Play</h2>
+        <p class="keys"><kbd>W A S D</kbd> / <kbd>← ↑ ↓ →</kbd> walk &nbsp;·&nbsp; click a corridor to path-walk there</p>
+        <p class="keys"><kbd>H</kbd> burn a thread (shows the way, +10s) &nbsp;·&nbsp; <kbd>R</kbd> restart depth</p>
+        <div id="button-row">
+          <button id="btn-thread" type="button">🧵 Burn thread</button>
+          <button id="btn-restart" type="button">↺ Restart</button>
+          <button id="btn-sound" type="button">🔊 Sound on</button>
+          <button id="btn-new" type="button">✦ New vault</button>
+        </div>
+        <p id="depth-picker-label">Depth</p>
+        <div id="depth-picker" role="group" aria-label="Choose depth"></div>
+      </div>
+    </aside>
+  </section>
+
+  <footer id="footline">
+    <span>Wrong turns cost steps and score. Pale wisps cost 5 seconds and send you back to your last shard.</span>
+    <span id="best-line">Best vault run: —</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
